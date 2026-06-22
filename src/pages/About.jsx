@@ -60,7 +60,16 @@ function FacebookSVG() {
 }
 function InstagramSVG() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
       <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
@@ -69,7 +78,16 @@ function InstagramSVG() {
 }
 function GlobeSVG() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <circle cx="12" cy="12" r="10" />
       <line x1="2" y1="12" x2="22" y2="12" />
       <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
@@ -135,7 +153,7 @@ export default function AboutPage() {
           />
         </div>
 
-        <div className="relative z-10 flex flex-col items-center w-full max-w-[680px] mx-auto py-16 sm:py-20">
+        <div className="relative z-10 flex flex-col items-center w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-20">
           <FadeUp delay={0.05}>
             <Eyebrow light>Est. 2004 · Luxury Farm Estates · NCR</Eyebrow>
           </FadeUp>
@@ -144,12 +162,12 @@ export default function AboutPage() {
             <h1
               style={{
                 ...FF_HEAD,
-                fontSize: "clamp(2.6rem,8vw,5.2rem)",
+                fontSize: "clamp(2.2rem,6vw,4.6rem)",
                 letterSpacing: ".04em",
                 textTransform: "uppercase",
                 lineHeight: 1,
               }}
-              className="text-white mt-2 mb-5"
+              className="text-white mt-2 mb-5 max-w-4xl"
             >
               INVEST IN
               <br />
@@ -440,9 +458,9 @@ export default function AboutPage() {
               className="text-[0.86rem] sm:text-[0.88rem] leading-[1.84] text-[#8899aa] mt-4 max-w-[440px]"
             >
               Walora Group is built on the belief that true luxury needs space.
-              Each estate begins at 1000 Sq. Yards — offering the scale, privacy,
-              and freedom to create a signature farmhouse, villa, or wellness
-              retreat that remains yours for generations.
+              Each estate begins at 1000 Sq. Yards — offering the scale,
+              privacy, and freedom to create a signature farmhouse, villa, or
+              wellness retreat that remains yours for generations.
             </p>
             {/* stats row */}
             <div className="flex items-center gap-3 sm:gap-5 mt-7 p-4 sm:p-5 bg-white border border-[rgba(212,175,55,0.16)] rounded-[14px] w-full overflow-x-auto">
@@ -487,7 +505,10 @@ export default function AboutPage() {
             <div className="flex flex-col gap-3 mt-5 w-full">
               {[
                 { Icon: Leaf, text: "Mango & Guava orchard surroundings" },
-                { Icon: Sparkles, text: "Strong construction — freedom to build" },
+                {
+                  Icon: Sparkles,
+                  text: "Strong construction — freedom to build",
+                },
                 { Icon: Shield, text: "Government approved & fully secure" },
               ].map(({ Icon, text }, i) => (
                 <div key={i} className="flex items-center gap-3">
