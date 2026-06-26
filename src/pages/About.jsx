@@ -1,5 +1,8 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import img1 from "../assets/about/img1.jpeg";
+import img2 from "../assets/about/img2.jpeg";
+import img3 from "../assets/about/img3.png";
 import {
   Home,
   MapPin,
@@ -27,19 +30,19 @@ import { Link } from "react-router-dom";
 // ── Amenity cards for "Our Story / Experiences" section ──
 const storyCards = [
   {
-    img: "https://images.unsplash.com/photo-1711114378455-b1f479d94a19?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Y2x1YmhvdXNlfGVufDB8fDB8fHww",
-    dividerColor: "#D4AF37",
-    desc: "State-of-the-art Clubhouse, Gym & Health Club surrounded by lush mango orchards — your daily wellness destination inside the estate.",
+    img: img1,
+    dividerColor: "#ca6077",
+    desc: "Safe and comfortable girls hostel with modern amenities, hygienic living spaces, Wi-Fi connectivity, nutritious meals, and 24/7 security. Designed to provide a secure and welcoming environment for students pursuing academic excellence.",
   },
   {
-    img: "https://media.istockphoto.com/id/506924806/photo/people-riding-horses.webp?a=1&b=1&s=612x612&w=0&k=20&c=twqf_UT5N60EQIFDwT34r8vaVMihT3y_oY1nXO1Hyq4=",
-    dividerColor: "#7c5c1e",
-    desc: "Dedicated Horse Riding Track, Archery Range, Net Cricket, and open Party Deck — luxury leisure experiences rooted in nature.",
+    img: img2,
+    dividerColor: "#001737",
+    desc: "Premium boys hostel offering fully furnished rooms, high-speed internet, power backup, study-friendly spaces, and modern facilities. A perfect residence for students seeking comfort, convenience, and a productive lifestyle near campus.",
   },
   {
-    img: "https://images.unsplash.com/photo-1569430251091-da3b108cff29?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGJvbmZpcmV8ZW58MHx8MHx8fDA%3D",
-    dividerColor: "#2d5a27",
-    desc: "Bonfire evenings, Party Lawn, Café, and Organic Farming Spaces — a vibrant community lifestyle with the freedom to build your dream farmhouse.",
+    img: img3,
+    dividerColor: "#052d5c",
+    desc: "Valiant Residency provides secure and affordable student accommodation with spacious rooms, clean surroundings, advanced security systems, and essential amenities. Experience a home-away-from-home designed for academic success and personal growth.",
   },
 ];
 
@@ -504,7 +507,7 @@ export default function AboutPage() {
             {/* pillars */}
             <div className="flex flex-col gap-3 mt-5 w-full">
               {[
-                { Icon: Leaf, text: "Mango & Guava orchard surroundings" },
+                { Icon: Leaf, text: "Nature — Rooted Living" },
                 {
                   Icon: Sparkles,
                   text: "Strong construction — freedom to build",
@@ -617,10 +620,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ════ LIFESTYLE EXPERIENCES ════ */}
+      {/* ════ OUR STORY ════ */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-10 py-16 sm:py-20 lg:py-28">
         <FadeUp className="mb-8 sm:mb-10">
-          <Eyebrow>Lifestyle Experiences</Eyebrow>
+          <Eyebrow> Accommodation</Eyebrow>
           <Divider />
           <h2
             style={{
@@ -632,9 +635,9 @@ export default function AboutPage() {
             }}
             className="text-[#2d3748]"
           >
-            LUXURY ROOTED
+            SAFE SECURE
             <br />
-            <span className="text-[#D4AF37]">IN NATURE.</span>
+            <span className="text-[#D4AF37]"> LIVING.</span>
           </h2>
         </FadeUp>
 
@@ -650,7 +653,7 @@ export default function AboutPage() {
               <div className="overflow-hidden">
                 <img
                   src={item.img}
-                  alt={`Lifestyle experience ${index + 1}`}
+                  alt={item.title}
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 />
               </div>
@@ -658,7 +661,15 @@ export default function AboutPage() {
                 className="w-full h-[4px]"
                 style={{ backgroundColor: item.dividerColor }}
               />
+
               <div className="p-6">
+                {/* <h3
+                  style={FF_HEAD}
+                  className="text-[#2d3748] text-2xl mt-2 mb-3 uppercase"
+                >
+                  {item.title}
+                </h3> */}
+
                 <p style={FF_BODY} className="text-[#8899aa] text-sm leading-7">
                   {item.desc}
                 </p>
@@ -721,7 +732,7 @@ export default function AboutPage() {
             {/* Social Media Links with SVG icons */}
             <div className="flex items-center gap-4 mt-5">
               <a
-                href="https://www.waloragroup.com"
+                href="https://waloragroup.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-[rgba(255,255,255,0.55)] hover:text-[#D4AF37] transition-colors text-[0.72rem]"
@@ -731,7 +742,7 @@ export default function AboutPage() {
                 <span>waloragroup.com</span>
               </a>
               <a
-                href="#"
+                href="https://www.facebook.com/profile.php?id=61590551948081"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-[rgba(255,255,255,0.55)] hover:text-[#D4AF37] transition-colors text-[0.72rem]"
@@ -741,7 +752,7 @@ export default function AboutPage() {
                 <span>waloragroup</span>
               </a>
               <a
-                href="#"
+                href="https://www.instagram.com/waloragroup/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-[rgba(255,255,255,0.55)] hover:text-[#D4AF37] transition-colors text-[0.72rem]"

@@ -109,9 +109,9 @@ const ColHeading = ({ children }) => (
 );
 
 const SOCIAL_LINKS = [
-  { icon: InstagramSVG, href: "https://instagram.com/waloragroup", label: "Instagram" },
-  { icon: FacebookSVG, href: "https://facebook.com/waloragroup", label: "Facebook" },
-  { icon: YoutubeSVG, href: "https://youtube.com/", label: "YouTube" },
+  { icon: InstagramSVG, href: "https://www.instagram.com/waloragroup/", label: "Instagram" },
+  { icon: FacebookSVG, href: "https://www.facebook.com/profile.php?id=61590551948081", label: "Facebook" },
+  { icon: YoutubeSVG, href: "https://www.youtube.com/@waloragroup", label: "YouTube" },
 ];
 
 const Footer = () => (
@@ -144,8 +144,12 @@ const Footer = () => (
         margin: 0 auto;
         padding: clamp(40px, 3vw, 64px) clamp(20px, 4vw, 40px) clamp(40px, 5vw, 56px);
         display: grid;
-        grid-template-columns: 2fr 1fr 1fr 1fr;
-        gap: 48px;
+        grid-template-columns: 1.3fr 1fr 1fr 1fr;
+        gap: clamp(28px, 4vw, 48px);
+        align-items: start;
+      }
+      .footer-link-col {
+        padding-top: 4px;
       }
       .footer-bottom-inner {
         max-width: 1380px;
@@ -187,8 +191,8 @@ const Footer = () => (
 
       /* ── Tablet ── */
       @media (max-width: 900px) {
-        .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
-        .footer-brand-col { grid-column: 1 / -1; }
+        .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px 28px; }
+        .footer-brand-col { grid-column: 1 / -1; margin-bottom: 8px; }
         .footer-brand-col p { max-width: 100% !important; }
         .footer-watermark { font-size: 60px; margin-top: 130px; }
       }
@@ -196,7 +200,7 @@ const Footer = () => (
       /* ── Mobile ── */
       @media (max-width: 540px) {
         .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-        .footer-brand-col { grid-column: auto; }
+        .footer-brand-col { grid-column: auto; margin-bottom: 0; }
         .footer-bottom-inner {
           flex-direction: column;
           align-items: center;
@@ -230,12 +234,12 @@ const Footer = () => (
 
         {/* Brand column */}
         <div className="footer-brand-col">
-          <div style={{ marginBottom: 16 }}>
+          <div style={{marginBottom: 10}}>
             <img
-              src="/logo1.png"
+              src="/logo13.png"
               alt="Walora Group"
               style={{
-                height: "clamp(52px, 8vw, 72px)",
+                height: "clamp(60px, 12vw, 38px)",
                 width: "auto",
                 objectFit: "contain",
                 display: "block",
@@ -328,7 +332,7 @@ const Footer = () => (
         </div>
 
         {/* Properties */}
-        <div>
+        <div className="footer-link-col">
           <ColHeading>Properties</ColHeading>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 12 }}>
             {[
@@ -344,7 +348,7 @@ const Footer = () => (
         </div>
 
         {/* Amenities */}
-        <div>
+        <div className="footer-link-col">
           <ColHeading>Amenities</ColHeading>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 12 }}>
             {[
@@ -360,7 +364,7 @@ const Footer = () => (
         </div>
 
         {/* Company */}
-        <div>
+        <div className="footer-link-col">
           <ColHeading>Company</ColHeading>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 12, marginBottom: 32 }}>
             {[
@@ -372,11 +376,6 @@ const Footer = () => (
               <FooterLink key={label} to={to}>{label}</FooterLink>
             ))}
           </ul>
-
-          {/* Disclaimer note */}
-          <p style={{ fontSize: 10, color: "rgba(255,255,255,0.2)", fontFamily: "Jost, sans-serif", lineHeight: 1.6 }}>
-            This website is for information purposes only and does not constitute an offer for sale. Details subject to change.
-          </p>
         </div>
       </div>
 

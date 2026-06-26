@@ -146,15 +146,15 @@ const TopHeader = () => {
           {/* Right — Social icons (SVG) */}
           <div className="top-header-socials">
             {/* Instagram */}
-            <a href="https://instagram.com/waloragroup" target="_blank" rel="noreferrer" className="social-icon" aria-label="Instagram">
+            <a href="https://www.instagram.com/waloragroup/" target="_blank" rel="noreferrer" className="social-icon" aria-label="Instagram">
               <InstagramIcon />
             </a>
             {/* Facebook */}
-            <a href="https://facebook.com/waloragroup" target="_blank" rel="noreferrer" className="social-icon" aria-label="Facebook">
+            <a href="https://www.facebook.com/profile.php?id=61590551948081" target="_blank" rel="noreferrer" className="social-icon" aria-label="Facebook">
               <FacebookIcon />
             </a>
             {/* YouTube */}
-            <a href="https://youtube.com/" target="_blank" rel="noreferrer" className="social-icon" aria-label="YouTube">
+            <a href="https://www.youtube.com/@waloragroup" target="_blank" rel="noreferrer" className="social-icon" aria-label="YouTube">
               <YoutubeIcon />
             </a>
           </div>

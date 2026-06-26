@@ -1,85 +1,50 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ZoomIn, Play, X, Images, Video } from "lucide-react";
+import { FaMagnifyingGlassPlus, FaPlay, FaXmark,  FaImages,FaVideo, } from "react-icons/fa6";
+import { UNSPLASH } from "../data/properties";
 import video1 from "../assets/video/video1.mp4";
 import video2 from "../assets/video/video2.mp4";
 import img1 from "../assets/video/img1.jpeg";
 
 const IMAGES_GALLERY = [
+  { img: UNSPLASH.farmhouse1, label: "The Amber Estate", cat: "Farmhouse" },
+  { img: UNSPLASH.villa1, label: "Villa Serenita", cat: "Villa" },
+  { img: UNSPLASH.interior1, label: "Grand Interiors", cat: "Interiors" },
+  { img: UNSPLASH.pool, label: "Infinity Pool", cat: "Amenities" },
+  { img: UNSPLASH.farmhouse2, label: "The Green Manor", cat: "Farmhouse" },
+  { img: UNSPLASH.interior2, label: "Dining Hall", cat: "Interiors" },
   {
-    img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80",
-    label: "Signature Luxury Farm Villa",
-    cat: "Farmhouse",
-  },
-  {
-    img: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=80",
-    label: "Vista Estate",
-    cat: "Villa",
-  },
-  {
-    img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80",
-    label: "Grand Interiors",
-    cat: "Interiors",
-  },
-  {
-    img: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=80",
-    label: "Private Pool & Deck",
-    cat: "Amenities",
-  },
-  {
-    img: "https://images.unsplash.com/photo-1566666688337-de1fb36edd3c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGdyZWVuJTIwbWFub3J8ZW58MHx8MHx8fDA%3D",
-    label: "The Green Manor",
-    cat: "Farmhouse",
-  },
-  {
-    img: "https://plus.unsplash.com/premium_photo-1661962493427-910e3333cf5a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8bWFzdGVyJTIwc3VpdGV8ZW58MHx8MHx8fDA%3D",
-    label: "Master Suite",
-    cat: "Interiors",
-  },
-  {
-    img: "https://images.unsplash.com/photo-1592595896551-12b371d546d5?auto=format&fit=crop&w=900&q=80",
+    img: "https://i.pinimg.com/736x/6e/d7/99/6ed799d2cca87b1d5094964d17ec411d.jpg",
     label: "Curated Gardens",
     cat: "Exterior",
   },
   {
-    img: "https://plus.unsplash.com/premium_photo-1675745329378-5573c360f69f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8cmVzb3J0JTIwc3R5bGUlMjByb29tfGVufDB8fDB8fHww",
-    label: "Resort-Style Room",
+    img: img1,
+    label: "Room",
     cat: "Interior",
   },
+  { img: UNSPLASH.villa2, label: "Horizon Retreat", cat: "Villa" },
+  { img: UNSPLASH.farmhouse3, label: "The Ivory Court", cat: "Farmhouse" },
   {
-    img: "https://images.unsplash.com/photo-1711114378455-b1f479d94a19?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Y2x1YmhvdXNlfGVufDB8fDB8fHww0",
-    label: "Clubhouse & Gym",
-    cat: "Amenities",
+    img: "https://i.pinimg.com/736x/de/a2/86/dea28688aebea8bc81eb2bc2c53ac606.jpg",
+    label: "Master Suite",
+    cat: "Interiors",
   },
-  {
-    img: "https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?auto=format&fit=crop&w=900&q=80",
-    label: "The Ivory Court",
-    cat: "Farmhouse",
-  },
-  {
-    img: "https://media.istockphoto.com/id/1184455944/photo/race-horse-on-the-grass-track.jpg?s=612x612&w=0&k=20&c=fO_7sYv575hkgx44_DkhTQQImscfJPi8SeAyNlmkBVQ=",
-    label: "Horse Riding Track",
-    cat: "Lifestyle",
-  },
-  {
-    img: "https://media.istockphoto.com/id/601122142/photo/crop-of-sun-kissed-mango-fruit-ripening-on-tree.jpg?s=612x612&w=0&k=20&c=LWqDqwt6SV5ye5WQs8M3xUmqiQNgLxu41HWxj4LvEEs=",
-    label: "Mango & Guava Orchard",
-    cat: "Nature",
-  },
+  { img: UNSPLASH.villa3, label: "Vista Palms", cat: "Villa" },
+  // { img: UNSPLASH.aerial, label: "Aerial View", cat: "Exterior" },
 ];
 
 const VIDEOS_GALLERY = [
   {
     video: video1,
     thumbnail: img1,
-    label: "Luxury Farm Villa",
+    label: "Luxury Room",
     cat: "Villa",
   },
   {
     video: video2,
-    thumbnail:
-      "https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?auto=format&fit=crop&w=900&q=80",
-    label: "Bollywood AeroCity Resorts",
+    thumbnail: UNSPLASH.villa3,
+    label: "Luxury Villa",
     cat: "Farmhouse",
   },
 ];
@@ -123,7 +88,7 @@ const VideoModal = ({ video, onClose }) => {
               zIndex: 101,
             }}
           >
-            <X size={32} />
+            <FaXmark size={32} />
           </button>
 
           {/* Video Player */}
@@ -159,7 +124,7 @@ const Gallery = () => {
       <section className="relative h-[50vh] min-h-[280px] flex items-end overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?auto=format&fit=crop&w=1600&q=80"
+            src={UNSPLASH.farmhouse3}
             alt=""
             className="w-full h-full object-cover"
           />
@@ -170,9 +135,8 @@ const Gallery = () => {
             GALLERY
           </h1>
           <p className="mt-3 max-w-2xl text-white/80 font-[Jost] text-sm sm:text-base md:text-lg leading-relaxed">
-            A curated visual journey through Bollywood AeroCity Resorts —
-            premium green estates, farm villas, and amenities near Noida
-            International Airport.
+            A curated visual journey through our finest estates, villas, and
+            farmhouses across Delhi NCR.
           </p>
         </div>
       </section>
@@ -254,7 +218,7 @@ const Gallery = () => {
     }}
   >
     <span style={{ display: "flex", alignItems: "center" }}>
-      <Images size={16} />
+      <FaImages size={16} />
     </span>
     <span>Photos</span>
     {activeTab === "photos" && (
@@ -328,7 +292,7 @@ const Gallery = () => {
     }}
   >
     <span style={{ display: "flex", alignItems: "center" }}>
-      <Video size={16} />
+      <FaVideo size={16} />
     </span>
     <span>Videos</span>
     {activeTab === "videos" && (
@@ -383,14 +347,14 @@ const Gallery = () => {
                       className="w-12 h-12 bg-[#D4AF37] rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       whileHover={{ scale: 1.2 }}
                     >
-                      <Play
+                      <FaPlay
                         size={16}
                         className="text-[#1A202C] ml-1"
                         style={{ color: "#1A202C" }}
                       />
                     </motion.div>
                   ) : (
-                    <ZoomIn
+                    <FaMagnifyingGlassPlus
                       size={22}
                       className="text-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       style={{ color: "#D4AF37" }}

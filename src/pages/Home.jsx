@@ -71,7 +71,7 @@ const IMAGES = {
   horsetrack:
     "https://media.istockphoto.com/id/2156995310/photo/horsewomen-riding-horses-at-the-equestrian-center-on-a-summer-day.jpg?s=612x612&w=0&k=20&c=CU0PRdmioXclvaJB2ErEu0CIHFlOdDKVQ08-fVQROKc=",
   mango:
-    "https://media.istockphoto.com/id/601122142/photo/crop-of-sun-kissed-mango-fruit-ripening-on-tree.webp?a=1&b=1&s=612x612&w=0&k=20&c=JgeoGAND5YRUEJ83N7QmQWH5LPKBFJX9RVgQIFprbQ0=",
+    "https://i.pinimg.com/736x/3c/05/04/3c05040010eb7931a3aaf25722c12072.jpg",
   archery:
     "https://images.unsplash.com/photo-1599058917765-a780eda07a3e?w=800&q=80",
   bonfire:
@@ -241,7 +241,7 @@ const GALLERY_ITEMS = [
   { img: IMAGES.clubhouse, label: "Clubhouse & Pool", span: "" },
   { img: IMAGES.horsetrack, label: "Horse Riding Track", span: "" },
   { img: IMAGES.villa1, label: "Luxury Villa", span: "" },
-  { img: IMAGES.mango, label: "Mango Orchard", span: "col-span-2" },
+  { img: IMAGES.mango, label: "The Amber Estate", span: "col-span-2" },
 ];
 
 // Connectivity data from brochure
