@@ -386,8 +386,8 @@ export default function AboutPage() {
                   muted
                   loop
                   playsInline
-                  className="block w-full object-contain transition-transform duration-500 hover:scale-[1.03]"
-                  style={{ height: "clamp(360px, 65vw, 680px)" }} 
+                  className="block w-full h-full object-cover"
+                  style={{ aspectRatio: "4 / 5" }} // 👈 fixed height ki jagah aspect-ratio
                 />
                 <div
                   className="absolute inset-0 pointer-events-none"
@@ -395,20 +395,6 @@ export default function AboutPage() {
                     background:
                       "linear-gradient(to top,rgba(10,10,10,0.38) 0%,transparent 50%)",
                   }}
-                />
-                <span
-                  style={FF_BODY}
-                  className="absolute bottom-4 sm:bottom-5 left-4 sm:left-5 bg-[#d4af37] text-white text-[0.6rem] sm:text-[0.62rem] font-semibold tracking-[0.16em] uppercase px-3 sm:px-4 py-[0.38rem] rounded-full"
-                >
-                  Private Farm Estate
-                </span>
-              </div>
-              {/* peek circle — image hi rakha hai, chahe toh isko bhi video kar sakte ho */}
-              <div className="absolute -bottom-5 sm:-bottom-6 -right-4 sm:-right-6 w-[100px] sm:w-[130px] h-[100px] sm:h-[130px] rounded-full overflow-hidden border-4 border-[#f7fafc] shadow-[0_8px_28px_rgba(45,55,72,0.18),0_0_0_1.5px_rgba(212,175,55,0.25)] z-20">
-                <img
-                  src="https://images.unsplash.com/photo-1761453607032-c0cadcbe7757?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fGZhcm0lMjBlc3RhdGV8ZW58MHx8MHx8fDA%3D"
-                  alt="Mango orchard"
-                  className="w-full h-full object-cover"
                 />
               </div>
             </div>

@@ -249,7 +249,11 @@ const CONNECTIVITY = [
   { time: "5 Mins", place: "New Noida", color: "#D4AF37" },
   { time: "8 Mins", place: "Dankaur Railway Station", color: "#C0392B" },
   { time: "10 Mins", place: "Dankaur (Greater Noida)", color: "#27AE60" },
-  { time: "15 Mins", place: "Galgotias University (Pari Chowk)", color: "#27AE60" },
+  {
+    time: "15 Mins",
+    place: "Galgotias University (Pari Chowk)",
+    color: "#27AE60",
+  },
   { time: "15 Mins", place: "GT Road", color: "#1A202C" },
   { time: "15 Mins", place: "YEIDA Film City", color: "#E67E22" },
   { time: "15 Mins", place: "Noida International Airport", color: "#2980B9" },
@@ -332,7 +336,9 @@ const GlobalStyles = () => (
 
 // ─── SHARED ──────────────────────────────────────────────────────
 const SectionLabel = ({ children, light = false }) => (
-  <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
+  <div
+    style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}
+  >
     <span style={{ width: 32, height: 1, background: COLORS.gold }} />
     <span
       style={{
@@ -363,7 +369,9 @@ const Navbar = () => {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [menuOpen]);
 
   const navLinks = ["Properties", "Services", "About", "Invest", "Contact"];
@@ -373,7 +381,9 @@ const Navbar = () => {
       <nav
         style={{
           position: "fixed",
-          top: 0, left: 0, right: 0,
+          top: 0,
+          left: 0,
+          right: 0,
           zIndex: 1000,
           padding: isMobile ? "0 16px" : "0 40px",
           height: isMobile ? 56 : 72,
@@ -468,8 +478,13 @@ const Navbar = () => {
         className={`mobile-nav ${menuOpen ? "open" : ""}`}
         style={{
           position: "fixed",
-          top: 0, right: 0, bottom: 0,
-          width: Math.min(300, typeof window !== "undefined" ? window.innerWidth * 0.85 : 300),
+          top: 0,
+          right: 0,
+          bottom: 0,
+          width: Math.min(
+            300,
+            typeof window !== "undefined" ? window.innerWidth * 0.85 : 300,
+          ),
           background: "rgba(15,20,25,0.98)",
           backdropFilter: "blur(20px)",
           zIndex: 999,
@@ -535,7 +550,12 @@ const Navbar = () => {
       {menuOpen && (
         <div
           onClick={() => setMenuOpen(false)}
-          style={{ position: "fixed", inset: 0, zIndex: 998, background: "rgba(0,0,0,0.4)" }}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 998,
+            background: "rgba(0,0,0,0.4)",
+          }}
         />
       )}
     </>
@@ -608,16 +628,33 @@ const Hero = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            marginBottom: 14,
+          }}
         >
-          <span style={{ width: isMobile ? 20 : 40, height: 1, background: COLORS.gold }} />
+          <span
+            style={{
+              width: isMobile ? 20 : 40,
+              height: 1,
+              background: COLORS.gold,
+            }}
+          />
           <span
             className="uppercase text-[9px] tracking-[0.1em] md:tracking-[0.3em]"
             style={{ color: COLORS.gold, fontFamily: "Jost, sans-serif" }}
           >
             NCR's Most Promising Future Infrastructure Corridor
           </span>
-          <span style={{ width: isMobile ? 20 : 40, height: 1, background: COLORS.gold }} />
+          <span
+            style={{
+              width: isMobile ? 20 : 40,
+              height: 1,
+              background: COLORS.gold,
+            }}
+          />
         </motion.div>
 
         <motion.h1
@@ -626,7 +663,9 @@ const Hero = () => {
           transition={{ duration: 0.9, delay: 0.1 }}
           style={{
             fontFamily: "'Cormorant Garamond', serif",
-            fontSize: isMobile ? "clamp(36px, 11vw, 60px)" : "clamp(52px, 8vw, 90px)",
+            fontSize: isMobile
+              ? "clamp(36px, 11vw, 60px)"
+              : "clamp(52px, 8vw, 90px)",
             fontWeight: 900,
             color: "#fff",
             lineHeight: 0.95,
@@ -643,7 +682,9 @@ const Hero = () => {
           transition={{ duration: 0.9, delay: 0.18 }}
           style={{
             fontFamily: "'Cormorant Garamond', serif",
-            fontSize: isMobile ? "clamp(36px, 11vw, 60px)" : "clamp(52px, 8vw, 90px)",
+            fontSize: isMobile
+              ? "clamp(36px, 11vw, 60px)"
+              : "clamp(52px, 8vw, 90px)",
             fontWeight: 900,
             color: COLORS.gold,
             lineHeight: 0.95,
@@ -670,7 +711,9 @@ const Hero = () => {
             padding: "0 4px",
           }}
         >
-          A rare opportunity to own premium green estates near Noida International Airport — designed for luxury living, wellness, and long-term appreciation.
+          A rare opportunity to own premium green estates near Noida
+          International Airport — designed for luxury living, wellness, and
+          long-term appreciation.
         </motion.p>
 
         {/* Search card */}
@@ -716,14 +759,24 @@ const Hero = () => {
                   border: "none",
                   background: "transparent",
                   transition: "all 0.2s",
-                  color: activeTab === tab ? COLORS.gold : "rgba(255,255,255,0.45)",
-                  borderBottom: activeTab === tab ? `2px solid ${COLORS.gold}` : "2px solid transparent",
+                  color:
+                    activeTab === tab ? COLORS.gold : "rgba(255,255,255,0.45)",
+                  borderBottom:
+                    activeTab === tab
+                      ? `2px solid ${COLORS.gold}`
+                      : "2px solid transparent",
                   marginBottom: -1,
                   whiteSpace: "nowrap",
                   flexShrink: 0,
                 }}
               >
-                {tab === "Farmhouses" ? <Trees size={10} /> : tab === "Villas" ? <Home size={10} /> : <Building2 size={10} />}
+                {tab === "Farmhouses" ? (
+                  <Trees size={10} />
+                ) : tab === "Villas" ? (
+                  <Home size={10} />
+                ) : (
+                  <Building2 size={10} />
+                )}
                 {tab}
               </button>
             ))}
@@ -812,7 +865,10 @@ const Hero = () => {
             padding: "0 4px",
           }}
         >
-          <a href={brochurePdf} download="Walora-Bollywood-AeroCity-Brochure.pdf">
+          <a
+            href={brochurePdf}
+            download="Walora-Bollywood-AeroCity-Brochure.pdf"
+          >
             <button
               style={{
                 background: COLORS.gold,
@@ -862,7 +918,9 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.8 }}
           style={{
             display: "grid",
-            gridTemplateColumns: isMobile ? "1fr 1fr" : `repeat(${STATS.length}, auto)`,
+            gridTemplateColumns: isMobile
+              ? "1fr 1fr"
+              : `repeat(${STATS.length}, auto)`,
             border: "1px solid rgba(255,255,255,0.1)",
             background: "rgba(0,0,0,0.35)",
             backdropFilter: "blur(10px)",
@@ -877,9 +935,18 @@ const Hero = () => {
               style={{
                 padding: isMobile ? "14px 12px" : "20px 28px",
                 textAlign: "center",
-                borderRight: !isMobile && i < STATS.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none",
-                borderBottom: isMobile && i < 2 ? "1px solid rgba(255,255,255,0.08)" : "none",
-                borderLeft: isMobile && (i === 1 || i === 3) ? "1px solid rgba(255,255,255,0.08)" : "none",
+                borderRight:
+                  !isMobile && i < STATS.length - 1
+                    ? "1px solid rgba(255,255,255,0.08)"
+                    : "none",
+                borderBottom:
+                  isMobile && i < 2
+                    ? "1px solid rgba(255,255,255,0.08)"
+                    : "none",
+                borderLeft:
+                  isMobile && (i === 1 || i === 3)
+                    ? "1px solid rgba(255,255,255,0.08)"
+                    : "none",
               }}
             >
               <div
@@ -968,81 +1035,61 @@ const Welcome = () => {
             alignItems: "center",
           }}
         >
-          {!isMobile && (
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9 }}
-              style={{ position: "relative" }}
+          {/* 👇 mobile/tablet condition hataya, ab video har screen pe dikhega */}
+          <motion.div
+            initial={{ opacity: 0, x: isSmall ? 0 : -50, y: isSmall ? 40 : 0 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9 }}
+            style={{ position: "relative" }}
+          >
+            <div
+              className="about-video-wrap"
+              style={{
+                borderTopRightRadius: isMobile ? 24 : 50,
+                borderBottomLeftRadius: isMobile ? 24 : 50,
+                overflow: "hidden",
+                position: "relative",
+                zIndex: 1,
+                boxShadow: "0 30px 70px rgba(26,32,44,0.18)",
+              }}
             >
-              <div
-                className="about-video-wrap"
+              <video
+                src="/reel.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
                 style={{
-                  borderTopRightRadius: 50,
-                  borderBottomLeftRadius: 50,
-                  overflow: "hidden",
-                  position: "relative",
-                  zIndex: 1,
-                  boxShadow: "0 30px 70px rgba(26,32,44,0.18)",
+                  width: "100%",
+                  aspectRatio: "4 / 5", // 👈 fixed height ki jagah aspect-ratio — sab screens pe proportion same
+                  objectFit: "cover",
+                  display: "block",
                 }}
-              >
-                <video
-                  src="/reel.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="auto"
-                  style={{
-                    width: "100%",
-                    height: isTablet ? 340 : 500,
-                    objectFit: "cover",
-                    display: "block",
-                  }}
-                />
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    background: "linear-gradient(to top, rgba(26,32,44,0.28), transparent 55%)",
-                    pointerEvents: "none",
-                  }}
-                />
-                {/* subtle gold border frame for polish */}
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    border: "1px solid rgba(212,175,55,0.25)",
-                    borderTopRightRadius: 50,
-                    borderBottomLeftRadius: 50,
-                    pointerEvents: "none",
-                  }}
-                />
-              </div>
-              {!isTablet && (
-                <div
-                  style={{
-                    position: "absolute",
-                    bottom: -40, right: -32,
-                    width: 170, height: 150,
-                    borderRadius: 20,
-                    overflow: "hidden",
-                    border: "4px solid #fff",
-                    boxShadow: "0 20px 60px rgba(0,0,0,0.15)",
-                    zIndex: 2,
-                  }}
-                >
-                  <img
-                    src={IMAGES.interior1}
-                    alt="Farm Estate Interior"
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  />
-                </div>
-              )}
-            </motion.div>
-          )}
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  background:
+                    "linear-gradient(to top, rgba(26,32,44,0.28), transparent 55%)",
+                  pointerEvents: "none",
+                }}
+              />
+              {/* subtle gold border frame for polish */}
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  border: "1px solid rgba(212,175,55,0.25)",
+                  borderTopRightRadius: isMobile ? 24 : 50,
+                  borderBottomLeftRadius: isMobile ? 24 : 50,
+                  pointerEvents: "none",
+                }}
+              />
+            </div>
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, x: isSmall ? 0 : 50 }}
@@ -1054,15 +1101,20 @@ const Welcome = () => {
             <h2
               style={{
                 fontFamily: "'Cormorant Garamond', serif",
-                fontSize: isMobile ? "clamp(30px, 8vw, 44px)" : "clamp(40px, 5vw, 58px)",
+                fontSize: isMobile
+                  ? "clamp(30px, 8vw, 44px)"
+                  : "clamp(40px, 5vw, 58px)",
                 fontWeight: 900,
                 color: COLORS.dark,
                 lineHeight: 1.1,
                 marginBottom: 18,
               }}
             >
-              POSITIONED AT THE<br />
-              <span style={{ color: COLORS.gold }}>CENTRE OF FUTURE GROWTH</span>
+              POSITIONED AT THE
+              <br />
+              <span style={{ color: COLORS.gold }}>
+                CENTRE OF FUTURE GROWTH
+              </span>
             </h2>
             <p
               style={{
@@ -1074,7 +1126,9 @@ const Welcome = () => {
                 marginBottom: 14,
               }}
             >
-              Located within the rapidly transforming New Noida Extension, Bollywood AeroCity Resorts enjoys seamless access to NCR's most important upcoming infrastructure and lifestyle destinations.
+              Located within the rapidly transforming New Noida Extension,
+              Bollywood AeroCity Resorts enjoys seamless access to NCR's most
+              important upcoming infrastructure and lifestyle destinations.
             </p>
             <p
               style={{
@@ -1086,7 +1140,10 @@ const Welcome = () => {
                 marginBottom: 28,
               }}
             >
-              Among the rare approved farmhouse developments designed for secure, long-term luxury estate ownership — combining the confidence of approvals with the flexibility to create bespoke luxury farmhouses, villas, and wellness retreats.
+              Among the rare approved farmhouse developments designed for
+              secure, long-term luxury estate ownership — combining the
+              confidence of approvals with the flexibility to create bespoke
+              luxury farmhouses, villas, and wellness retreats.
             </p>
 
             {/* Connectivity highlights */}
@@ -1101,7 +1158,10 @@ const Welcome = () => {
               {CONNECTIVITY.slice(0, 4).map(({ time, place }) => (
                 <div
                   key={place}
-                  style={{ borderLeft: `3px solid ${COLORS.gold}`, paddingLeft: 12 }}
+                  style={{
+                    borderLeft: `3px solid ${COLORS.gold}`,
+                    paddingLeft: 12,
+                  }}
                 >
                   <div
                     style={{
@@ -1184,7 +1244,8 @@ const PropertyCard = ({ property, index }) => (
         <div
           style={{
             position: "absolute",
-            top: 18, left: 14,
+            top: 18,
+            left: 14,
             background: COLORS.gold,
             color: "#fff",
             fontSize: 9,
@@ -1202,7 +1263,8 @@ const PropertyCard = ({ property, index }) => (
       <div
         style={{
           position: "absolute",
-          top: 18, right: 12,
+          top: 18,
+          right: 12,
           background: "rgba(15,20,25,0.75)",
           backdropFilter: "blur(8px)",
           color: "#fff",
@@ -1240,9 +1302,22 @@ const PropertyCard = ({ property, index }) => (
       >
         {property.title}
       </h3>
-      <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 12 }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 5,
+          marginBottom: 12,
+        }}
+      >
         <MapPin size={11} color={COLORS.textMuted} />
-        <span style={{ fontSize: 12, color: COLORS.textLight, fontFamily: "Jost, sans-serif" }}>
+        <span
+          style={{
+            fontSize: 12,
+            color: COLORS.textLight,
+            fontFamily: "Jost, sans-serif",
+          }}
+        >
           {property.location}
         </span>
       </div>
@@ -1255,11 +1330,23 @@ const PropertyCard = ({ property, index }) => (
           alignItems: "center",
         }}
       >
-        <span style={{ fontSize: 12, color: COLORS.textLight, fontFamily: "Jost, sans-serif" }}>
+        <span
+          style={{
+            fontSize: 12,
+            color: COLORS.textLight,
+            fontFamily: "Jost, sans-serif",
+          }}
+        >
           {property.beds}+ BHK
         </span>
         <span style={{ fontSize: 12, color: COLORS.textMuted }}>·</span>
-        <span style={{ fontSize: 12, color: COLORS.textLight, fontFamily: "Jost, sans-serif" }}>
+        <span
+          style={{
+            fontSize: 12,
+            color: COLORS.textLight,
+            fontFamily: "Jost, sans-serif",
+          }}
+        >
           {property.area}
         </span>
       </div>
@@ -1279,8 +1366,19 @@ const LuxuryProperties = () => {
   const cols = isMobile ? 1 : isTablet ? 2 : 3;
 
   return (
-    <section style={{ padding: isMobile ? "64px 0" : "112px 0", background: COLORS.bg }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: isMobile ? "0 16px" : "0 40px" }}>
+    <section
+      style={{
+        padding: isMobile ? "64px 0" : "112px 0",
+        background: COLORS.bg,
+      }}
+    >
+      <div
+        style={{
+          maxWidth: 1280,
+          margin: "0 auto",
+          padding: isMobile ? "0 16px" : "0 40px",
+        }}
+      >
         <div
           style={{
             display: "flex",
@@ -1296,13 +1394,16 @@ const LuxuryProperties = () => {
             <h2
               style={{
                 fontFamily: "'Cormorant Garamond', serif",
-                fontSize: isMobile ? "clamp(26px, 7vw, 40px)" : "clamp(36px, 5vw, 52px)",
+                fontSize: isMobile
+                  ? "clamp(26px, 7vw, 40px)"
+                  : "clamp(36px, 5vw, 52px)",
                 fontWeight: 550,
                 color: COLORS.dark,
                 lineHeight: 1.1,
               }}
             >
-              BOLLYWOOD AEROCITY<br />
+              BOLLYWOOD AEROCITY
+              <br />
               <span style={{ color: COLORS.gold }}>FARM ESTATES</span>
             </h2>
           </div>
@@ -1396,18 +1497,28 @@ const Services = () => {
       <div
         style={{
           position: "absolute",
-          top: 0, left: 0, right: 0,
+          top: 0,
+          left: 0,
+          right: 0,
           height: 1,
           background: `linear-gradient(to right, transparent, ${COLORS.gold}55, transparent)`,
         }}
       />
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: isMobile ? "0 16px" : "0 40px" }}>
+      <div
+        style={{
+          maxWidth: 1280,
+          margin: "0 auto",
+          padding: isMobile ? "0 16px" : "0 40px",
+        }}
+      >
         <div style={{ marginBottom: 40 }}>
           <SectionLabel light>What We Offer</SectionLabel>
           <h2
             style={{
               fontFamily: "'Cormorant Garamond', serif",
-              fontSize: isMobile ? "clamp(26px, 7vw, 40px)" : "clamp(36px, 5vw, 52px)",
+              fontSize: isMobile
+                ? "clamp(26px, 7vw, 40px)"
+                : "clamp(36px, 5vw, 52px)",
               fontWeight: 600,
               color: "#fff",
               lineHeight: 1.1,
@@ -1458,7 +1569,8 @@ const Services = () => {
                 <div
                   style={{
                     position: "absolute",
-                    top: 16, right: 16,
+                    top: 16,
+                    right: 16,
                     fontFamily: "'Cormorant Garamond', serif",
                     fontSize: 40,
                     fontWeight: 300,
@@ -1470,7 +1582,9 @@ const Services = () => {
                 <div
                   style={{
                     position: "absolute",
-                    bottom: 0, left: 0, right: 0,
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
                     padding: isMobile ? 16 : 20,
                   }}
                 >
@@ -1525,20 +1639,34 @@ const Features = () => {
   const cols = isMobile ? 1 : isTablet ? 2 : 3;
 
   return (
-    <section style={{ padding: isMobile ? "64px 0" : "112px 0", background: COLORS.bgAlt }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: isMobile ? "0 16px" : "0 40px" }}>
+    <section
+      style={{
+        padding: isMobile ? "64px 0" : "112px 0",
+        background: COLORS.bgAlt,
+      }}
+    >
+      <div
+        style={{
+          maxWidth: 1280,
+          margin: "0 auto",
+          padding: isMobile ? "0 16px" : "0 40px",
+        }}
+      >
         <div style={{ marginBottom: 40 }}>
           <SectionLabel>Why Choose Us</SectionLabel>
           <h2
             style={{
               fontFamily: "'Cormorant Garamond', serif",
-              fontSize: isMobile ? "clamp(26px, 7vw, 40px)" : "clamp(36px, 5vw, 52px)",
+              fontSize: isMobile
+                ? "clamp(26px, 7vw, 40px)"
+                : "clamp(36px, 5vw, 52px)",
               fontWeight: 900,
               color: COLORS.dark,
               lineHeight: 1.1,
             }}
           >
-            BOLLYWOOD AEROCITY <span style={{ color: COLORS.gold }}>ADVANTAGE</span>
+            BOLLYWOOD AEROCITY{" "}
+            <span style={{ color: COLORS.gold }}>ADVANTAGE</span>
           </h2>
         </div>
         <div
@@ -1565,12 +1693,16 @@ const Features = () => {
             >
               <div
                 style={{
-                  width: 44, height: 44,
+                  width: 44,
+                  height: 44,
                   borderRadius: 12,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  background: i % 2 === 1 ? "rgba(212,175,55,0.1)" : "rgba(212,175,55,0.08)",
+                  background:
+                    i % 2 === 1
+                      ? "rgba(212,175,55,0.1)"
+                      : "rgba(212,175,55,0.08)",
                   border: "1px solid rgba(212,175,55,0.2)",
                   marginBottom: 16,
                 }}
@@ -1594,7 +1726,8 @@ const Features = () => {
                   fontFamily: "Jost, sans-serif",
                   fontWeight: 300,
                   lineHeight: 1.7,
-                  color: i % 2 === 1 ? "rgba(255,255,255,0.55)" : COLORS.textLight,
+                  color:
+                    i % 2 === 1 ? "rgba(255,255,255,0.55)" : COLORS.textLight,
                 }}
               >
                 {feat.desc}
@@ -1613,14 +1746,26 @@ const WhyInvest = () => {
   const cols = isMobile ? 1 : 3;
 
   return (
-    <section style={{ position: "relative", padding: isMobile ? "64px 0" : "112px 0", overflow: "hidden" }}>
+    <section
+      style={{
+        position: "relative",
+        padding: isMobile ? "64px 0" : "112px 0",
+        overflow: "hidden",
+      }}
+    >
       <div style={{ position: "absolute", inset: 0 }}>
         <img
           src="https://i.pinimg.com/736x/66/44/86/6644866656831f9dea8984010d71051b.jpg"
           alt="Aerial Farm Estate"
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
         />
-        <div style={{ position: "absolute", inset: 0, background: "rgba(15,20,25,0.88)" }} />
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "rgba(15,20,25,0.88)",
+          }}
+        />
       </div>
       <div
         style={{
@@ -1636,13 +1781,16 @@ const WhyInvest = () => {
           <h2
             style={{
               fontFamily: "'Cormorant Garamond', serif",
-              fontSize: isMobile ? "clamp(26px, 7vw, 40px)" : "clamp(36px, 5vw, 52px)",
+              fontSize: isMobile
+                ? "clamp(26px, 7vw, 40px)"
+                : "clamp(36px, 5vw, 52px)",
               fontWeight: 900,
               color: "#fff",
               lineHeight: 1.1,
             }}
           >
-            DELHI NCR'S NEXT<br />
+            DELHI NCR'S NEXT
+            <br />
             <span style={{ color: COLORS.gold }}>BIG GROWTH NUCLEUS</span>
           </h2>
         </div>
@@ -1671,7 +1819,8 @@ const WhyInvest = () => {
             >
               <div
                 style={{
-                  width: 42, height: 42,
+                  width: 42,
+                  height: 42,
                   borderRadius: 11,
                   background: "rgba(212,175,55,0.12)",
                   border: "1px solid rgba(212,175,55,0.2)",
@@ -1743,8 +1892,19 @@ const Gallery = () => {
   const { isMobile, isTablet } = useBreakpoint();
 
   return (
-    <section style={{ padding: isMobile ? "64px 0" : "112px 0", background: COLORS.bgAlt }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: isMobile ? "0 16px" : "0 40px" }}>
+    <section
+      style={{
+        padding: isMobile ? "64px 0" : "112px 0",
+        background: COLORS.bgAlt,
+      }}
+    >
+      <div
+        style={{
+          maxWidth: 1280,
+          margin: "0 auto",
+          padding: isMobile ? "0 16px" : "0 40px",
+        }}
+      >
         <div
           style={{
             display: "flex",
@@ -1760,13 +1920,16 @@ const Gallery = () => {
             <h2
               style={{
                 fontFamily: "'Cormorant Garamond', serif",
-                fontSize: isMobile ? "clamp(26px, 7vw, 40px)" : "clamp(36px, 5vw, 52px)",
+                fontSize: isMobile
+                  ? "clamp(26px, 7vw, 40px)"
+                  : "clamp(36px, 5vw, 52px)",
                 fontWeight: 900,
                 color: COLORS.dark,
                 lineHeight: 1.1,
               }}
             >
-              WHERE LUXURY MEETS<br />
+              WHERE LUXURY MEETS
+              <br />
               <span style={{ color: COLORS.gold }}>NATURE'S BEAUTY</span>
             </h2>
           </div>
@@ -1801,20 +1964,45 @@ const Gallery = () => {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                style={{ position: "relative", borderRadius: 14, overflow: "hidden", cursor: "pointer", height: 200 }}
+                style={{
+                  position: "relative",
+                  borderRadius: 14,
+                  overflow: "hidden",
+                  cursor: "pointer",
+                  height: 200,
+                }}
               >
-                <img src={item.img} alt={item.label} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <img
+                  src={item.img}
+                  alt={item.label}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
                 <div
                   className="gal-overlay"
                   style={{
-                    position: "absolute", inset: 0,
+                    position: "absolute",
+                    inset: 0,
                     background: "rgba(26,32,44,0.55)",
-                    display: "flex", flexDirection: "column",
-                    alignItems: "center", justifyContent: "center",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
                 >
-                  <ZoomIn size={22} color={COLORS.gold} style={{ marginBottom: 8 }} />
-                  <span style={{ color: "#fff", fontSize: 10, letterSpacing: "0.25em", textTransform: "uppercase", fontFamily: "Jost, sans-serif" }}>
+                  <ZoomIn
+                    size={22}
+                    color={COLORS.gold}
+                    style={{ marginBottom: 8 }}
+                  />
+                  <span
+                    style={{
+                      color: "#fff",
+                      fontSize: 10,
+                      letterSpacing: "0.25em",
+                      textTransform: "uppercase",
+                      fontFamily: "Jost, sans-serif",
+                    }}
+                  >
                     {item.label}
                   </span>
                 </div>
@@ -1822,7 +2010,14 @@ const Gallery = () => {
             ))}
           </div>
         ) : isTablet ? (
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, gridAutoRows: "200px" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 12,
+              gridAutoRows: "200px",
+            }}
+          >
             {GALLERY_ITEMS.map((item, i) => (
               <motion.div
                 key={i}
@@ -1832,22 +2027,44 @@ const Gallery = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 style={{
-                  position: "relative", borderRadius: 14, overflow: "hidden", cursor: "pointer",
+                  position: "relative",
+                  borderRadius: 14,
+                  overflow: "hidden",
+                  cursor: "pointer",
                   gridColumn: item.span === "col-span-2" ? "span 2" : "span 1",
                 }}
               >
-                <img src={item.img} alt={item.label} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <img
+                  src={item.img}
+                  alt={item.label}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
                 <div
                   className="gal-overlay"
                   style={{
-                    position: "absolute", inset: 0,
+                    position: "absolute",
+                    inset: 0,
                     background: "rgba(26,32,44,0.55)",
-                    display: "flex", flexDirection: "column",
-                    alignItems: "center", justifyContent: "center",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
                 >
-                  <ZoomIn size={22} color={COLORS.gold} style={{ marginBottom: 8 }} />
-                  <span style={{ color: "#fff", fontSize: 10, letterSpacing: "0.25em", textTransform: "uppercase", fontFamily: "Jost, sans-serif" }}>
+                  <ZoomIn
+                    size={22}
+                    color={COLORS.gold}
+                    style={{ marginBottom: 8 }}
+                  />
+                  <span
+                    style={{
+                      color: "#fff",
+                      fontSize: 10,
+                      letterSpacing: "0.25em",
+                      textTransform: "uppercase",
+                      fontFamily: "Jost, sans-serif",
+                    }}
+                  >
                     {item.label}
                   </span>
                 </div>
@@ -1855,7 +2072,14 @@ const Gallery = () => {
             ))}
           </div>
         ) : (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gridAutoRows: "200px", gap: 14 }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3, 1fr)",
+              gridAutoRows: "200px",
+              gap: 14,
+            }}
+          >
             {GALLERY_ITEMS.map((item, i) => (
               <motion.div
                 key={i}
@@ -1865,23 +2089,45 @@ const Gallery = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 style={{
-                  position: "relative", borderRadius: 16, overflow: "hidden", cursor: "pointer",
+                  position: "relative",
+                  borderRadius: 16,
+                  overflow: "hidden",
+                  cursor: "pointer",
                   gridRow: item.span === "row-span-2" ? "span 2" : "span 1",
                   gridColumn: item.span === "col-span-2" ? "span 2" : "span 1",
                 }}
               >
-                <img src={item.img} alt={item.label} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <img
+                  src={item.img}
+                  alt={item.label}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
                 <div
                   className="gal-overlay"
                   style={{
-                    position: "absolute", inset: 0,
+                    position: "absolute",
+                    inset: 0,
                     background: "rgba(26,32,44,0.55)",
-                    display: "flex", flexDirection: "column",
-                    alignItems: "center", justifyContent: "center",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
                 >
-                  <ZoomIn size={22} color={COLORS.gold} style={{ marginBottom: 8 }} />
-                  <span style={{ color: "#fff", fontSize: 10, letterSpacing: "0.25em", textTransform: "uppercase", fontFamily: "Jost, sans-serif" }}>
+                  <ZoomIn
+                    size={22}
+                    color={COLORS.gold}
+                    style={{ marginBottom: 8 }}
+                  />
+                  <span
+                    style={{
+                      color: "#fff",
+                      fontSize: 10,
+                      letterSpacing: "0.25em",
+                      textTransform: "uppercase",
+                      fontFamily: "Jost, sans-serif",
+                    }}
+                  >
                     {item.label}
                   </span>
                 </div>
@@ -1899,24 +2145,39 @@ const Testimonials = () => {
   const { isMobile } = useBreakpoint();
   const [current, setCurrent] = useState(0);
   const next = () => setCurrent((c) => (c + 1) % TESTIMONIALS.length);
-  const prev = () => setCurrent((c) => (c - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+  const prev = () =>
+    setCurrent((c) => (c - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
   const t = TESTIMONIALS[current];
 
   return (
-    <section style={{ padding: isMobile ? "64px 0" : "112px 0", background: COLORS.bg }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: isMobile ? "0 16px" : "0 40px" }}>
+    <section
+      style={{
+        padding: isMobile ? "64px 0" : "112px 0",
+        background: COLORS.bg,
+      }}
+    >
+      <div
+        style={{
+          maxWidth: 1280,
+          margin: "0 auto",
+          padding: isMobile ? "0 16px" : "0 40px",
+        }}
+      >
         <div style={{ marginBottom: 40 }}>
           <SectionLabel>Client Stories</SectionLabel>
           <h2
             style={{
               fontFamily: "'Cormorant Garamond', serif",
-              fontSize: isMobile ? "clamp(26px, 7vw, 40px)" : "clamp(36px, 5vw, 52px)",
+              fontSize: isMobile
+                ? "clamp(26px, 7vw, 40px)"
+                : "clamp(36px, 5vw, 52px)",
               fontWeight: 900,
               color: COLORS.dark,
               lineHeight: 1.1,
             }}
           >
-            WORDS FROM OUR<br />
+            WORDS FROM OUR
+            <br />
             <span style={{ color: COLORS.gold }}>VALUED CLIENTS</span>
           </h2>
         </div>
@@ -1946,13 +2207,19 @@ const Testimonials = () => {
                 overflow: "hidden",
               }}
             >
-              <img src={t.image} alt={t.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <img
+                src={t.image}
+                alt={t.name}
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
             </div>
             <div
               style={{
                 position: "absolute",
-                bottom: -10, right: -10,
-                width: "100%", height: "100%",
+                bottom: -10,
+                right: -10,
+                width: "100%",
+                height: "100%",
                 borderRadius: 20,
                 border: `1.5px solid ${COLORS.border}`,
               }}
@@ -1960,7 +2227,11 @@ const Testimonials = () => {
           </motion.div>
 
           <div style={{ flex: 1, width: "100%" }}>
-            <Quote size={28} color={`${COLORS.gold}44`} style={{ marginBottom: 10 }} />
+            <Quote
+              size={28}
+              color={`${COLORS.gold}44`}
+              style={{ marginBottom: 10 }}
+            />
             <AnimatePresence mode="wait">
               <motion.div
                 key={current}
@@ -1983,10 +2254,22 @@ const Testimonials = () => {
                 </p>
                 <div style={{ display: "flex", gap: 3, marginBottom: 8 }}>
                   {Array.from({ length: t.rating }).map((_, i) => (
-                    <Star key={i} size={12} fill={COLORS.gold} color={COLORS.gold} />
+                    <Star
+                      key={i}
+                      size={12}
+                      fill={COLORS.gold}
+                      color={COLORS.gold}
+                    />
                   ))}
                 </div>
-                <div style={{ fontFamily: "Jost, sans-serif", fontWeight: 500, fontSize: 13, color: COLORS.dark }}>
+                <div
+                  style={{
+                    fontFamily: "Jost, sans-serif",
+                    fontWeight: 500,
+                    fontSize: 13,
+                    color: COLORS.dark,
+                  }}
+                >
                   {t.name}
                 </div>
                 <div
@@ -2004,14 +2287,24 @@ const Testimonials = () => {
               </motion.div>
             </AnimatePresence>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 22 }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+                marginTop: 22,
+              }}
+            >
               <button
                 onClick={prev}
                 style={{
-                  width: 36, height: 36,
+                  width: 36,
+                  height: 36,
                   borderRadius: 9,
                   border: `1.5px solid ${COLORS.border}`,
-                  display: "flex", alignItems: "center", justifyContent: "center",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
                   cursor: "pointer",
                   background: "transparent",
                 }}
@@ -2038,10 +2331,13 @@ const Testimonials = () => {
               <button
                 onClick={next}
                 style={{
-                  width: 36, height: 36,
+                  width: 36,
+                  height: 36,
                   borderRadius: 9,
                   border: `1.5px solid ${COLORS.border}`,
-                  display: "flex", alignItems: "center", justifyContent: "center",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
                   cursor: "pointer",
                   background: "transparent",
                 }}
@@ -2077,8 +2373,10 @@ const CTA = () => {
     >
       <div
         style={{
-          position: "absolute", inset: 0,
-          backgroundImage: "url('https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=1400&q=80')",
+          position: "absolute",
+          inset: 0,
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=1400&q=80')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           borderRadius: "inherit",
@@ -2086,8 +2384,10 @@ const CTA = () => {
       />
       <div
         style={{
-          position: "absolute", inset: 0,
-          background: "linear-gradient(135deg, rgba(10,15,20,0.6) 0%, rgba(10,15,20,0.75) 50%, rgba(10,15,20,0.85) 100%)",
+          position: "absolute",
+          inset: 0,
+          background:
+            "linear-gradient(135deg, rgba(10,15,20,0.6) 0%, rgba(10,15,20,0.75) 50%, rgba(10,15,20,0.85) 100%)",
           borderRadius: "inherit",
         }}
       />
@@ -2123,7 +2423,9 @@ const CTA = () => {
         <h2
           style={{
             fontFamily: "'Cormorant Garamond', serif",
-            fontSize: isMobile ? "clamp(2rem, 8vw, 3.5rem)" : "clamp(2.5rem, 6vw, 4rem)",
+            fontSize: isMobile
+              ? "clamp(2rem, 8vw, 3.5rem)"
+              : "clamp(2.5rem, 6vw, 4rem)",
             fontWeight: 700,
             color: "#fff",
             lineHeight: 1.1,
@@ -2163,10 +2465,30 @@ const CTA = () => {
           }}
         >
           {[
-            { yards: "1000 Sq. Yards", perYard: "₹17,500 / Yard", price: "₹1,75,00,000", label: "1 Cr 75 Lakh" },
-            { yards: "1500 Sq. Yards", perYard: "₹17,500 / Yard", price: "₹2,62,50,000", label: "2 Cr 62.5 Lakh" },
-            { yards: "2000 Sq. Yards", perYard: "₹17,500 / Yard", price: "₹3,50,00,000", label: "3 Cr 50 Lakh" },
-            { yards: "2500 Sq. Yards", perYard: "₹17,500 / Yard", price: "₹4,37,50,000", label: "4 Cr 37.5 Lakh" },
+            {
+              yards: "1000 Sq. Yards",
+              perYard: "₹17,500 / Yard",
+              price: "₹1,75,00,000",
+              label: "1 Cr 75 Lakh",
+            },
+            {
+              yards: "1500 Sq. Yards",
+              perYard: "₹17,500 / Yard",
+              price: "₹2,62,50,000",
+              label: "2 Cr 62.5 Lakh",
+            },
+            {
+              yards: "2000 Sq. Yards",
+              perYard: "₹17,500 / Yard",
+              price: "₹3,50,00,000",
+              label: "3 Cr 50 Lakh",
+            },
+            {
+              yards: "2500 Sq. Yards",
+              perYard: "₹17,500 / Yard",
+              price: "₹4,37,50,000",
+              label: "4 Cr 37.5 Lakh",
+            },
           ].map((item, idx) => (
             <div
               key={idx}
@@ -2177,8 +2499,13 @@ const CTA = () => {
                 cursor: "pointer",
                 transition: "all 0.3s ease",
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = "rgba(212,175,100,0.08)"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = "transparent"; }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor =
+                  "rgba(212,175,100,0.08)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "transparent";
+              }}
             >
               <p
                 style={{
@@ -2221,7 +2548,14 @@ const CTA = () => {
               >
                 {item.price}
               </h3>
-              <p style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.6)", fontFamily: "'Jost', sans-serif", margin: 0 }}>
+              <p
+                style={{
+                  fontSize: "0.8rem",
+                  color: "rgba(255,255,255,0.6)",
+                  fontFamily: "'Jost', sans-serif",
+                  margin: 0,
+                }}
+              >
                 {item.label}
               </p>
             </div>
@@ -2304,8 +2638,19 @@ const Contact = () => {
   const isSmall = isMobile || isTablet;
 
   return (
-    <section style={{ padding: isMobile ? "64px 0" : "112px 0", background: COLORS.bgAlt }}>
-      <div style={{ maxWidth: 1240, margin: "0 auto", padding: isMobile ? "0 16px" : "0 40px" }}>
+    <section
+      style={{
+        padding: isMobile ? "64px 0" : "112px 0",
+        background: COLORS.bgAlt,
+      }}
+    >
+      <div
+        style={{
+          maxWidth: 1240,
+          margin: "0 auto",
+          padding: isMobile ? "0 16px" : "0 40px",
+        }}
+      >
         <div
           style={{
             display: "grid",
@@ -2318,14 +2663,17 @@ const Contact = () => {
             <h2
               style={{
                 fontFamily: "'Cormorant Garamond', serif",
-                fontSize: isMobile ? "clamp(26px, 7vw, 40px)" : "clamp(36px, 5vw, 52px)",
+                fontSize: isMobile
+                  ? "clamp(26px, 7vw, 40px)"
+                  : "clamp(36px, 5vw, 52px)",
                 fontWeight: 900,
                 color: COLORS.dark,
                 lineHeight: 1.1,
                 marginBottom: 12,
               }}
             >
-              LET'S FIND YOUR<br />
+              LET'S FIND YOUR
+              <br />
               <span style={{ color: COLORS.gold }}>Perfect Estate</span>
             </h2>
             <p
@@ -2338,7 +2686,8 @@ const Contact = () => {
                 marginBottom: 28,
               }}
             >
-              Our luxury real estate consultants are available 7 days a week to guide you through Bollywood AeroCity Resorts.
+              Our luxury real estate consultants are available 7 days a week to
+              guide you through Bollywood AeroCity Resorts.
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               {[
@@ -2350,13 +2699,19 @@ const Contact = () => {
                   val: "Village Sarakpur, G.B. Nagar, Near Dankaur, Yamuna Expressway Region, India",
                 },
               ].map(({ icon: Icon, label, val }) => (
-                <div key={label} style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
+                <div
+                  key={label}
+                  style={{ display: "flex", alignItems: "flex-start", gap: 12 }}
+                >
                   <div
                     style={{
-                      width: 40, height: 40,
+                      width: 40,
+                      height: 40,
                       borderRadius: 11,
                       border: `1.5px solid ${COLORS.border}`,
-                      display: "flex", alignItems: "center", justifyContent: "center",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
                       flexShrink: 0,
                       background: COLORS.bg,
                     }}
@@ -2376,7 +2731,13 @@ const Contact = () => {
                     >
                       {label}
                     </div>
-                    <div style={{ fontSize: 13, color: COLORS.dark, fontFamily: "Jost, sans-serif" }}>
+                    <div
+                      style={{
+                        fontSize: 13,
+                        color: COLORS.dark,
+                        fontFamily: "Jost, sans-serif",
+                      }}
+                    >
                       {val}
                     </div>
                   </div>
@@ -2408,7 +2769,14 @@ const Contact = () => {
             >
               Send an Enquiry
             </h3>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 10 }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: 10,
+                marginBottom: 10,
+              }}
+            >
               {["Full Name", "Phone Number"].map((ph) => (
                 <input
                   key={ph}
