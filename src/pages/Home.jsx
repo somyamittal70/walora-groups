@@ -320,6 +320,9 @@ const GlobalStyles = () => (
       input:focus, select:focus, textarea:focus { border-color: #D4AF37 !important; outline: none; }
       .mobile-nav { transform: translateX(100%); transition: transform 0.35s ease; }
       .mobile-nav.open { transform: translateX(0); }
+      .about-video-wrap { position: relative; }
+      .about-video-wrap video { transition: transform 0.6s ease; }
+      .about-video-wrap:hover video { transform: scale(1.03); }
       @media (max-width: 639px) {
         .srv-desc { opacity: 1 !important; transform: translateY(0) !important; }
       }
@@ -974,17 +977,23 @@ const Welcome = () => {
               style={{ position: "relative" }}
             >
               <div
+                className="about-video-wrap"
                 style={{
                   borderTopRightRadius: 50,
                   borderBottomLeftRadius: 50,
                   overflow: "hidden",
                   position: "relative",
                   zIndex: 1,
+                  boxShadow: "0 30px 70px rgba(26,32,44,0.18)",
                 }}
               >
-                <img
-                  src={IMAGES.farmhouse1}
-                  alt="Bollywood AeroCity Resorts"
+                <video
+                  src="/reel.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
                   style={{
                     width: "100%",
                     height: isTablet ? 340 : 500,
@@ -996,7 +1005,19 @@ const Welcome = () => {
                   style={{
                     position: "absolute",
                     inset: 0,
-                    background: "linear-gradient(to top, rgba(26,32,44,0.25), transparent)",
+                    background: "linear-gradient(to top, rgba(26,32,44,0.28), transparent 55%)",
+                    pointerEvents: "none",
+                  }}
+                />
+                {/* subtle gold border frame for polish */}
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    border: "1px solid rgba(212,175,55,0.25)",
+                    borderTopRightRadius: 50,
+                    borderBottomLeftRadius: 50,
+                    pointerEvents: "none",
                   }}
                 />
               </div>
@@ -1020,47 +1041,6 @@ const Welcome = () => {
                   />
                 </div>
               )}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.5 }}
-                style={{
-                  position: "absolute",
-                  top: 24, right: 24,
-                  zIndex: 3,
-                  background: "rgba(15,20,25,0.85)",
-                  backdropFilter: "blur(10px)",
-                  padding: "14px 18px",
-                  textAlign: "center",
-                  borderRadius: 14,
-                  border: "1px solid rgba(212,175,55,0.25)",
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: "'Cormorant Garamond', serif",
-                    fontSize: 28,
-                    color: COLORS.gold,
-                    fontWeight: 500,
-                  }}
-                >
-                  20+
-                </div>
-                <div
-                  style={{
-                    color: "rgba(255,255,255,0.55)",
-                    fontSize: 8,
-                    letterSpacing: "0.2em",
-                    textTransform: "uppercase",
-                    fontFamily: "Jost, sans-serif",
-                    marginTop: 4,
-                    lineHeight: 1.6,
-                  }}
-                >
-                  Years of<br />Excellence
-                </div>
-              </motion.div>
             </motion.div>
           )}
 

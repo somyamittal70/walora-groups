@@ -380,11 +380,14 @@ export default function AboutPage() {
             <div className="relative">
               <div className="absolute -top-4 -left-4 right-4 bottom-4 rounded-[4px_80px_80px_80px] border border-[rgba(212,175,55,0.22)] pointer-events-none z-0" />
               <div className="relative z-10 rounded-[4px_72px_72px_72px] overflow-hidden shadow-[0_24px_64px_rgba(45,55,72,0.16)]">
-                <img
-                  src="https://plus.unsplash.com/premium_photo-1778948816245-921a3447f991?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDY0fHx8ZW58MHx8fHx8"
-                  alt="Luxury farm estate"
-                  className="block w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
-                  style={{ height: "clamp(280px,50vw,520px)" }}
+                <video
+                  src="./video.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="block w-full object-contain transition-transform duration-500 hover:scale-[1.03]"
+                  style={{ height: "clamp(360px, 65vw, 680px)" }} 
                 />
                 <div
                   className="absolute inset-0 pointer-events-none"
@@ -400,7 +403,7 @@ export default function AboutPage() {
                   Private Farm Estate
                 </span>
               </div>
-              {/* peek circle */}
+              {/* peek circle — image hi rakha hai, chahe toh isko bhi video kar sakte ho */}
               <div className="absolute -bottom-5 sm:-bottom-6 -right-4 sm:-right-6 w-[100px] sm:w-[130px] h-[100px] sm:h-[130px] rounded-full overflow-hidden border-4 border-[#f7fafc] shadow-[0_8px_28px_rgba(45,55,72,0.18),0_0_0_1.5px_rgba(212,175,55,0.25)] z-20">
                 <img
                   src="https://images.unsplash.com/photo-1761453607032-c0cadcbe7757?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fGZhcm0lMjBlc3RhdGV8ZW58MHx8MHx8fDA%3D"
@@ -409,35 +412,6 @@ export default function AboutPage() {
                 />
               </div>
             </div>
-            {/* float card */}
-            <motion.div
-              className="absolute top-5 sm:top-7 -right-2 sm:-right-5 bg-white border border-[rgba(212,175,55,0.16)] rounded-[18px] p-3 sm:p-4 flex items-center gap-2 sm:gap-3 z-30"
-              style={{ boxShadow: "0 8px 36px rgba(212,175,55,0.18)" }}
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5, duration: 0.7 }}
-            >
-              <Home size={14} color="#D4AF37" strokeWidth={1.5} />
-              <div>
-                <p
-                  style={{
-                    ...FF_HEAD,
-                    fontSize: "clamp(1.2rem,3vw,1.55rem)",
-                    color: "#d4af37",
-                    lineHeight: 1,
-                  }}
-                >
-                  1000+
-                </p>
-                <p
-                  style={FF_BODY}
-                  className="text-[0.55rem] sm:text-[0.58rem] font-semibold tracking-[0.12em] uppercase text-[#8899aa]"
-                >
-                  Sq. Yards Min. Plot
-                </p>
-              </div>
-            </motion.div>
           </FadeUp>
 
           {/* Text col */}
